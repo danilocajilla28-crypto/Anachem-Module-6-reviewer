@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytical Chemistry: Module 6 Reviewer</title>
+    
+    <!-- MathJax for LaTeX Rendering -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <style>
+        :root {
+            /* Theme: Clean White and Vibrant Green */
+            --primary: #16a34a; /* Green 600 */
+            --dark-primary: #15803d; /* Green 700 */
+            --accent: #22c55e; /* Green 500 */
+            --bg-gradient-1: #f0fdf4; /* Green 50 */
+            --bg-gradient-2: #bbf7d0; /* Green 200 */
+            --glass-bg: rgba(255, 255, 255, 0.95);
+            --glass-border: rgba(255, 255, 255, 0.8);
+            --text-main: #064e3b; /* Green 900 */
+            --text-secondary: #166534; /* Green 800 */
+            --correct-bg: #dcfce7;
+            --correct-text: #15803d;
+            --wrong-bg: #fee2e2;
+            --wrong-text: #b91c1c;
+            --shadow: 0 10px 30px rgba(22, 163, 74, 0.15);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--bg-gradient-1) 0%, var(--bg-gradient-2) 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: var(--text-main);
+            overflow: hidden;
+        }
+
+        .container {
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-radius: 24px;
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--shadow);
+            width: 100%;
+            max-width: 1000px;
+            height: 92vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        /* HEADER */
+        header {
+            padding: 20px 30px;
+            background: rgba(255, 255, 255, 0.9);
+            border-bottom: 1px solid rgba(22, 163, 74, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .home-icon-btn {
+            background: rgba(22, 163, 74, 0.1);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: none; 
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: var(--dark-primary);
+            font-size: 1.3rem;
+            transition: all 0.2s;
+        }
+
+        .home-icon-btn:hover {
+            background: var(--primary);
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .header-titles h1 {
+            font-size: 2rem;
+            color: var(--dark-primary);
+            font-weight: 800;
+            margin-bottom: 2px;
+            letter-spacing: -0.5px;
+            line-height: 1.1;
+        }
+
+        .header-titles p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .stats-badge {
+            background: linear-gradient(135deg, var(--primary), var(--dark-primary));
+            color: white;
+            padding: 8px 18px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 700;
+            box-shadow: 0 4px 10px rgba(22, 163, 74, 0.3);
+            display: none;
+        }
+
+        /* MAIN CONTENT AREA */
+        main {
+            flex: 1;
+            overflow-y: auto;
+            position: relative;
+            scroll-behavior: smooth;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { 
+            background: rgba(22, 163, 74, 0.3); 
+            border-radius: 10px; 
+            border: 2px solid transparent;
+            background-clip: padding-box;
+        }
+        ::-webkit-scrollbar-thumb:hover { background-color: rgba(22, 163, 74, 0.5); }
+
+        /* VIEWS */
+        .section {
+            display: none;
+            padding: 35px 40px;
+            opacity: 0;
+            animation: fadeIn 0.4s forwards;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        /* MENU GRIDS */
+        .menu-title {
+            text-align: center;
+            font-size: 2.2rem;
+            color: var(--dark-primary);
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+
+        .menu-subtitle {
+            text-align: center;
+            color: var(--text-secondary);
+            margin-bottom: 40px;
+            font-size: 1.1rem;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 18px;
+            border: 1px solid rgba(22, 163, 74, 0.1);
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.02);
+            border-bottom: 4px solid var(--primary);
+            text-align: center;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 25px rgba(22, 163, 74, 0.15);
+            border-bottom-color: var(--dark-primary);
+            background: #f8fafc;
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            margin-top: 0;
+            margin-bottom: 10px;
+            color: var(--dark-primary);
+        }
+
+        .card p {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        /* BUTTONS */
+        .btn {
+            background: linear-gradient(135deg, var(--primary), var(--dark-primary));
+            color: white;
+            border: none;
+            padding: 12px 35px;
+            border-radius: 50px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(22, 163, 74, 0.3);
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(22, 163, 74, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--dark-primary);
+            border: 2px solid var(--primary);
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-bottom: 25px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-outline:hover {
+            background: rgba(22, 163, 74, 0.1);
+            transform: translateX(-4px);
+        }
+
+        /* QUIZ ONE-BY-ONE UI */
+        .progress-container {
+            width: 100%;
+            height: 10px;
+            background: #e2e8f0;
+            border-radius: 5px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            width: 0%;
+            transition: width 0.4s ease;
+        }
+
+        .question-box {
+            font-size: 1.35rem;
+            font-weight: 600;
+            line-height: 1.5;
+            margin-bottom: 30px;
+            color: var(--text-main);
+        }
+
+        .options-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-bottom: 25px;
+        }
+
+        .option {
+            background: #fff;
+            border: 2px solid #e2e8f0;
+            padding: 18px 22px;
+            border-radius: 14px;
+            font-size: 1.1rem;
+            color: var(--text-main);
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: left;
+            line-height: 1.4;
+            display: flex;
+            align-items: center;
+            font-weight: 500;
+        }
+
+        .option:hover:not(.disabled) {
+            border-color: var(--primary);
+            background: #f0fdf4;
+            transform: translateX(4px);
+        }
+
+        .option.selected:not(.disabled) {
+            border-color: var(--primary);
+            background: #f0fdf4;
+        }
+
+        .option.correct {
+            background: var(--correct-bg);
+            border-color: #16a34a;
+            color: var(--correct-text);
+        }
+
+        .option.wrong {
+            background: var(--wrong-bg);
+            border-color: #dc3545;
+            color: var(--wrong-text);
+        }
+
+        .option.disabled {
+            pointer-events: none;
+            opacity: 0.8;
+        }
+
+        .option input {
+            margin-right: 15px;
+            transform: scale(1.3);
+            accent-color: var(--primary);
+            flex-shrink: 0;
+            cursor: pointer;
+        }
+
+        .footer {
+            margin-top: auto;
+            padding-top: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            min-height: 65px;
+        }
+
+        .feedback {
+            padding: 12px 20px;
+            border-radius: 12px;
+            display: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            flex: 1;
+            margin-right: 20px;
+        }
+
+        .feedback.correct {
+            display: block;
+            background-color: var(--correct-bg);
+            color: var(--correct-text);
+            border: 1px solid rgba(22, 163, 74, 0.3);
+        }
+
+        .feedback.incorrect {
+            display: block;
+            background-color: var(--wrong-bg);
+            color: var(--wrong-text);
+            border: 1px solid rgba(185, 28, 28, 0.3);
+        }
+
+        /* IDENTIFICATION STYLES */
+        .ident-input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .ident-input-group input {
+            width: 100%;
+            padding: 18px 25px;
+            border: 2px solid #cbd5e1;
+            border-radius: 14px;
+            font-size: 1.2rem;
+            background: #f8fafc;
+            transition: all 0.3s;
+            color: var(--text-main);
+        }
+
+        .ident-input-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: white;
+            box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.15);
+        }
+
+        .ident-answer {
+            display: none;
+            color: var(--dark-primary);
+            font-weight: 700;
+            background: #dcfce7;
+            padding: 20px;
+            border-radius: 14px;
+            margin-top: 20px;
+            border: 1px solid #86efac;
+            font-size: 1.2rem;
+            text-align: center;
+            animation: fadeIn 0.3s;
+        }
+
+        .self-grade-container {
+            display: none;
+            margin-top: 25px;
+            text-align: center;
+            animation: fadeIn 0.3s;
+        }
+
+        .self-grade-container p {
+            font-weight: 600;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        .grade-btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .grade-btn {
+            padding: 12px 35px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+            color: white;
+        }
+
+        .grade-btn.yes {
+            background-color: #10b981;
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+        }
+
+        .grade-btn.no {
+            background-color: #ef4444; 
+            box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3);
+        }
+
+        .grade-btn:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.1);
+        }
+
+        /* RESULTS UI */
+        .results-container {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+        }
+
+        .score-circle {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: #fff;
+            border: 8px solid var(--primary);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .score-val {
+            font-size: 4rem;
+            font-weight: 800;
+            color: var(--primary);
+            line-height: 1;
+        }
+
+        .score-label {
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-secondary);
+            margin-top: 8px;
+            font-weight: 700;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .container {
+                height: 100vh;
+                border-radius: 0;
+                border: none;
+            }
+            .section { padding: 25px 20px; }
+            .header-titles h1 { font-size: 1.5rem; }
+            .header-titles p { font-size: 0.85rem; }
+            .question-box { font-size: 1.15rem; }
+            .option { font-size: 1rem; padding: 15px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <div class="header-left">
+                <button id="home-icon-btn" class="home-icon-btn" onclick="goBackToMenu()" title="Back to Main Menu">⌂</button>
+                <div class="header-titles">
+                    <h1>Module 6 Reviewer</h1>
+                    <p>Analytical Chemistry: Titrimetry</p>
+                </div>
+            </div>
+            <div id="live-score" class="stats-badge">Score: 0 / 0</div>
+        </header>
+
+        <main id="main-content">
+            <!-- MAIN MENU -->
+            <section id="main-menu" class="section active">
+                <div class="menu-header">
+                    <h2 class="menu-title">Select a Reviewer Part</h2>
+                    <p class="menu-subtitle">Choose a quiz format to test your Module 6 knowledge.</p>
+                </div>
+                <div class="grid">
+                    <div class="card" onclick="startTFQuiz()">
+                        <h3>True or False</h3>
+                        <p>50 Items - Validate statements regarding Volumetric Analysis, Standardization, and Titrations.</p>
+                    </div>
+                    <div class="card" onclick="startIdentQuiz('ident1')">
+                        <h3>Identification Part 1</h3>
+                        <p>22 Items - Identify the exact terminology for indicators, standards, and reactions.</p>
+                    </div>
+                    <div class="card" onclick="startIdentQuiz('ident2')">
+                        <h3>Identification Part 2</h3>
+                        <p>50 Items - Comprehensive fill-in-the-blank questions on Module 6 concepts.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TRUE OR FALSE QUIZ -->
+            <section id="tf-quiz" class="section">
+                <button class="btn-outline" onclick="goBackToMenu()">← Back to Menu</button>
+                <div class="progress-container">
+                    <div id="tf-progress-fill" class="progress-bar"></div>
+                </div>
+                <div id="tf-question-text" class="question-box">Loading...</div>
+                <div id="tf-options" class="options-grid"></div>
+                <div class="footer">
+                    <div id="tf-feedback" class="feedback"></div>
+                    <button id="tf-action-btn" class="btn">Check Answer</button>
+                </div>
+            </section>
+
+            <!-- IDENTIFICATION QUIZ -->
+            <section id="ident-quiz" class="section">
+                <button class="btn-outline" onclick="goBackToMenu()">← Back to Menu</button>
+                <div class="progress-container">
+                    <div id="ident-progress-fill" class="progress-bar"></div>
+                </div>
+                <div id="ident-question-text" class="question-box">Loading...</div>
+                <div class="ident-input-group">
+                    <input type="text" id="ident-input" placeholder="Type your answer here..." autocomplete="off">
+                </div>
+                
+                <div id="ident-answer" class="ident-answer"></div>
+
+                <div id="self-grade-container" class="self-grade-container">
+                    <p>Did you get it right?</p>
+                    <div class="grade-btn-group">
+                        <button class="grade-btn yes" id="btn-yes" onclick="handleIdentSelfGrade(true)">Yes (+1 Point)</button>
+                        <button class="grade-btn no" id="btn-no" onclick="handleIdentSelfGrade(false)">No</button>
+                    </div>
+                </div>
+
+                <div class="footer">
+                    <div style="flex:1"></div>
+                    <button id="ident-action-btn" class="btn" style="display:block;">Reveal Answer</button>
+                </div>
+            </section>
+
+            <!-- RESULTS -->
+            <section id="results-view" class="section">
+                <div class="results-container">
+                    <h2 style="margin-bottom: 20px; font-size: 2.2rem; border: none; color: var(--dark-primary);">Quiz Complete!</h2>
+                    <div class="score-circle">
+                        <span id="final-score" class="score-val">0</span>
+                        <span class="score-label">POINTS</span>
+                    </div>
+                    <p id="result-msg" style="margin-bottom: 30px; font-size: 1.2rem; color: var(--text-secondary);">Well done!</p>
+                    <button class="btn" style="display:inline-block;" onclick="goBackToMenu()">Back to Main Menu</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        // --- DATA DICTIONARIES ---
+
+        // TRUE OR FALSE DATA (50 Items)
+        // Synthesizing based strictly on snippets and standard Module 6 content
+        const tfData = [
+            { q: "Volumetric titrimetry is a type of titrimetry in which the standard reagent is measured volumetrically.", a: 0 },
+            { q: "The titrand is also known as the standard reagent of known concentration that reacts with the analyte.", a: 1 },
+            { q: "In complexometric titrimetry, the titrant forms a water-soluble colored complex with the analyte.", a: 0 },
+            { q: "Precipitation titrimetry involves the titration of an oxidizing agent with a reducing agent.", a: 1 },
+            { q: "The equivalence point in a titration is reached when the amount of added standard reagent is equivalent to the amount of analyte.", a: 0 },
+            { q: "The end point represents the theoretical volume necessary to reach the equivalence point.", a: 1 },
+            { q: "Primary standards must be highly pure and stable compounds used as reference materials.", a: 0 },
+            { q: "A secondary standard is a compound whose purity has been previously determined by chemical analysis.", a: 0 },
+            { q: "Standardization is the process of determining the exact concentration of a solution.", a: 0 },
+            { q: "Indicators are substances that produce an observable physical change at or near the equivalence point.", a: 0 },
+            { q: "In a back titration, a known excess of standard reagent is added to the analyte, and the unreacted excess is titrated.", a: 0 },
+            { q: "Neutralization is a reaction between an acid and a base that produces water and a salt.", a: 0 },
+            { q: "The Brønsted-Lowry theory defines an acid as a proton acceptor.", a: 1 },
+            { q: "A sigmoidal curve is commonly observed in acid-base titrations.", a: 0 },
+            { q: "Titration error is the difference between the equivalence point and the end point.", a: 0 },
+            { q: "Sodium hydroxide (NaOH) is an excellent primary standard because it does not absorb moisture from the air.", a: 1 },
+            { q: "A good primary standard should have a high molar mass to minimize weighing errors.", a: 0 },
+            { q: "Acid-base titrimetry is only applicable to inorganic acids and bases.", a: 1 },
+            { q: "Reduction-Oxidation (Redox) titrimetry involves the transfer of electrons between the titrant and the analyte.", a: 0 },
+            { q: "The transition range of an indicator depends solely on the volume of the titrant added.", a: 1 },
+            { q: "Phenolphthalein is an example of an acid-base indicator.", a: 0 },
+            { q: "The pH at the equivalence point of a strong acid-strong base titration is exactly 7.00 at 25°C.", a: 0 },
+            { q: "In the titration of a weak acid with a strong base, the pH at the equivalence point is greater than 7.", a: 0 },
+            { q: "In the titration of a weak base with a strong acid, the pH at the equivalence point is 7.00.", a: 1 },
+            { q: "Ascorbic acid (Vitamin C) behaves as a diprotic acid in aqueous solutions.", a: 0 },
+            { q: "Phosphoric acid undergoes three sequential dissociation reactions.", a: 0 },
+            { q: "A buffer solution resists changes in pH upon the addition of small amounts of acid or base.", a: 0 },
+            { q: "The initial pH of a weak acid solution (before titration begins) is calculated using only its dissociation constant (Ka) and initial concentration.", a: 0 },
+            { q: "At the half-equivalence point in the titration of a weak acid, the pH is equal to the pKa of the acid.", a: 0 },
+            { q: "Titrimetry is an analytical method based on determining the volume of a standard reagent required to react completely with the analyte.", a: 0 },
+            { q: "An ideal standard solution must react slowly with the analyte to ensure precise measurements.", a: 1 },
+            { q: "Standard solutions only need to be standardized once if they are sufficiently stable.", a: 0 },
+            { q: "Volatile substances like ammonia are often analyzed using direct titration methods.", a: 1 },
+            { q: "The pKa value associated with the transition range of Bromothymol blue is 7.10.", a: 0 },
+            { q: "A strong acid completely dissociates into its ions in an aqueous solution.", a: 0 },
+            { q: "A weak base only partially dissociates or reacts with water.", a: 0 },
+            { q: "The conjugate base of a strong acid is a strong base.", a: 1 },
+            { q: "The conjugate acid of a weak base is a weak acid.", a: 0 },
+            { q: "A titration curve is a plot of pH versus the volume of titrant added.", a: 0 },
+            { q: "The steepest part of an acid-base titration curve corresponds to the equivalence point region.", a: 0 },
+            { q: "Methyl orange is an indicator that transitions from red to yellow as the pH increases.", a: 0 },
+            { q: "The normality of a solution is always equal to its molarity.", a: 1 },
+            { q: "Equivalence weight is the mass of a substance that supplies or reacts with one mole of hydrogen ions (H+).", a: 0 },
+            { q: "Titrimetry is based on determining the quantity of a reagent of known concentration required to react with the analyte.", a: 0 },
+            { q: "During the titration of a weak acid, after increments of titrant have been added but before the equivalence point, the solution consists of a series of buffers.", a: 0 },
+            { q: "Potassium dichromate is an example of a secondary standard.", a: 1 },
+            { q: "The equivalence point of a titration between a weak acid and a weak base is considered difficult to determine, making back titration a useful alternative.", a: 0 },
+            { q: "A characteristic of a good primary standard is having a modest cost.", a: 0 },
+            { q: "At the half equivalence point in the titration of a weak acid/base with a strong titrant, the concentration of the analyte equals the concentration of its conjugate.", a: 0 },
+            { q: "The primary standard used to standardize NaOH solutions is typically Potassium Hydrogen Phthalate (KHP).", a: 0 }
+        ];
+
+        // IDENTIFICATION DATA (Part 1: 22 Items, Part 2: 50 Items)
+        const identData = {
+            "ident1": {
+                title: "Identification Part 1",
+                items: [
+                    { q: "A substance added to signal the end point of a titration through a visible change.", a: "Indicator" },
+                    { q: "A solution whose concentration is determined by titration against a primary standard.", a: "Secondary Standard Solution" },
+                    { q: "The process of determining the exact concentration of a solution using a standard.", a: "Standardization" },
+                    { q: "A highly pure compound used as a reference material in titrations.", a: "Primary Standard" },
+                    { q: "The point in a titration indicated by a physical change such as color change.", a: "End Point" },
+                    { q: "A curve characterized by an S-shape commonly seen in acid-base titrations.", a: "Sigmoidal Curve" },
+                    { q: "A titration method where excess reagent is added and the remaining is titrated.", a: "Back Titration" },
+                    { q: "A reaction between an acid and a base that produces water and a salt.", a: "Neutralization Reaction" },
+                    { q: "The solution of known concentration used in titration.", a: "Titrant" },
+                    { q: "A theory stating that acids donate protons and bases accept protons.", a: "Brønsted-Lowry Theory" },
+                    { q: "The species formed when a Brønsted-Lowry base accepts a proton.", a: "Conjugate Acid" },
+                    { q: "The species formed when a Brønsted-Lowry acid donates a proton.", a: "Conjugate Base" },
+                    { q: "A graph showing the variation of pH with the volume of titrant added.", a: "Titration Curve" },
+                    { q: "A substance that resists changes in pH when small amounts of acid or base are added.", a: "Buffer" },
+                    { q: "The standard reagent of known concentration that reacts with the analyte.", a: "Titrant" },
+                    { q: "The component of a sample that is to be determined or analyzed.", a: "Analyte (or Titrand)" },
+                    { q: "The difference in volume between the equivalence point and the end point.", a: "Titration Error" },
+                    { q: "An acid that completely dissociates in an aqueous solution.", a: "Strong Acid" },
+                    { q: "An acid that only partially dissociates in an aqueous solution.", a: "Weak Acid" },
+                    { q: "A 50.0 mL solution of 0.200M NaOH is titrated with 0.100 M HCl. What volume of HCl is needed for equivalence?", a: "100.0 mL" },
+                    { q: "What is the pH at the equivalence point for a strong acid-strong base titration?", a: "7.00" },
+                    { q: "Ascorbic acid (H2C6H6O6), known as vitamin C, behaves as what type of acid in this problem context?", a: "Diprotic acid" }
+                ]
+            },
+            "ident2": {
+                title: "Identification Part 2",
+                items: [
+                    { q: "What analytical method is based on determining the quantity of a reagent of known concentration required to react completely with the analyte?", a: "Titrimetry" },
+                    { q: "What is the reagent of known concentration added during a titration called?", a: "Titrant" },
+                    { q: "What is the other term for the analyte in a titration?", a: "Titrand" },
+                    { q: "What specific type of titrimetry involves measuring the standard reagent volumetrically?", a: "Volumetric titrimetry" },
+                    { q: "What classification of volumetric titrimetry involves an analyte that is either an inorganic or organic acid or base?", a: "Acid-Base" },
+                    { q: "What classification of volumetric titrimetry forms an insoluble product between the titrant and the analyte?", a: "Precipitation" },
+                    { q: "What type of titrimetry uses a chelating agent to form a water-soluble colored complex with a metal ion?", a: "Complexometric" },
+                    { q: "What classification of volumetric titration involves the reaction between an oxidizing agent and a reducing agent?", a: "Reduction-Oxidation (Redox)" },
+                    { q: "What is the point in a titration when the amount of added standard reagent is exactly equivalent to the amount of analyte?", a: "Equivalence point" },
+                    { q: "The observable physical change that signals the completion of the titration.", a: "End point" },
+                    { q: "The difference between the end point and the equivalence point in a titration.", a: "Titration error" },
+                    { q: "Substances added to the analyte to produce an observable color change at or near the equivalence point.", a: "Indicators" },
+                    { q: "A highly purified compound that serves as a reference material in titrations.", a: "Primary standard" },
+                    { q: "A standard solution whose concentration has been determined by titrating it against a primary standard.", a: "Secondary standard" },
+                    { q: "The process of determining the exact concentration of a volumetric solution.", a: "Standardization" },
+                    { q: "A characteristic of an ideal primary standard relating to its tendency to absorb water from the atmosphere.", a: "Non-hygroscopic" },
+                    { q: "A characteristic of an ideal primary standard that minimizes weighing errors.", a: "High molar mass" },
+                    { q: "A common primary standard used for standardizing sodium hydroxide solutions.", a: "Potassium Hydrogen Phthalate (KHP)" },
+                    { q: "A common primary standard used for standardizing hydrochloric acid solutions.", a: "Sodium Carbonate (Na2CO3)" },
+                    { q: "The type of curve produced when plotting pH versus the volume of titrant added in an acid-base titration.", a: "Titration curve (Sigmoidal curve)" },
+                    { q: "The region in a weak acid-strong base titration curve where the pH changes very slowly upon addition of titrant.", a: "Buffer region" },
+                    { q: "At the half-equivalence point of a weak acid titration, the pH is equal to this value.", a: "pKa" },
+                    { q: "An equation used to calculate the pH of a buffer solution: pH = pKa + log([A-]/[HA]).", a: "Henderson-Hasselbalch equation" },
+                    { q: "An indicator that is colorless in acidic solutions and pink in basic solutions.", a: "Phenolphthalein" },
+                    { q: "An indicator that transitions from red to yellow over the pH range of approximately 3.1 to 4.4.", a: "Methyl orange" },
+                    { q: "An indicator with a transition range around pH 6.0 to 7.6, often changing from yellow to blue.", a: "Bromothymol blue" },
+                    { q: "The mathematical relationship representing the ion-product constant of water (Kw) at 25°C.", a: "1.0 x 10^-14" },
+                    { q: "In an aqueous solution, pH + pOH is always equal to what value at 25°C?", a: "14" },
+                    { q: "A strong base commonly used as a titrant in acid-base titrimetry.", a: "Sodium Hydroxide (NaOH)" },
+                    { q: "A strong acid commonly used as a titrant in acid-base titrimetry.", a: "Hydrochloric Acid (HCl)" },
+                    { q: "The exact pH at the equivalence point of a titration between 0.1 M HCl and 0.1 M NaOH.", a: "7.00" },
+                    { q: "Is the pH at the equivalence point of a weak acid titrated with a strong base greater than, less than, or equal to 7?", a: "Greater than 7" },
+                    { q: "Is the pH at the equivalence point of a weak base titrated with a strong acid greater than, less than, or equal to 7?", a: "Less than 7" },
+                    { q: "The term for an acid that can donate two protons per molecule.", a: "Diprotic acid" },
+                    { q: "The term for an acid that can donate three protons per molecule.", a: "Triprotic acid" },
+                    { q: "The first dissociation constant of a polyprotic acid is generally larger or smaller than the second?", a: "Larger" },
+                    { q: "The units commonly used for molarity.", a: "Moles per liter (mol/L)" },
+                    { q: "The units commonly used for normality.", a: "Equivalents per liter (eq/L)" },
+                    { q: "The mass of a substance that contains one mole of reacting units.", a: "Equivalent weight" },
+                    { q: "A compound capable of acting as both an acid and a base.", a: "Amphoteric (or Amphiprotic)" },
+                    { q: "The equation relating molarity (M) and volume (V) during dilution or a 1:1 titration.", a: "M1V1 = M2V2" },
+                    { q: "The pH of a 0.01 M HCl solution.", a: "2.0" },
+                    { q: "What acid commonly undergoes three sequential dissociation reactions?", a: "Phosphoric acid" },
+                    { q: "What common vitamin is chemically known as ascorbic acid, which is presented as a diprotic acid?", a: "Vitamin C" },
+                    { q: "In the titration of a weak acid or base, what is the intermediate phase called after adding increments of titrant but before reaching the equivalence point?", a: "Buffer solution" },
+                    { q: "What property of an ideal standard solution ensures that its concentration only needs to be determined once?", a: "It must be sufficiently stable" },
+                    { q: "When standardizing a solution, against what specific standard can it be titrated if it is not a primary standard or another standard solution?", a: "A known mass of a secondary standard" },
+                    { q: "What indirect type of titration is highly useful when analyzing volatile substances, like ammonia?", a: "Back titration" },
+                    { q: "What is the specific pKa value associated with the transition range of Bromothymol blue according to the indicators table?", a: "7.10" },
+                    { q: "In the titration of a weak acid or base, which specific stage computes the pH solely from the concentration of the solute and its dissociation constant?", a: "Initial point (Before any titrant is added)" }
+                ]
+            }
+        };
+
+        // State Variables
+        let currentMode = null; // 'tf' or 'ident'
+        let currentDataSet = null; // Holds the active array of questions
+        let questionIndex = 0;
+        let score = 0;
+        let hasAnswered = false;
+
+        // Initialize Menus
+        function switchMainTab(tabId) {
+            document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            
+            document.getElementById('home-icon-btn').style.display = 'none';
+            document.getElementById('live-score').style.display = 'none';
+            document.querySelector('main').scrollTop = 0;
+            currentMode = null;
+        }
+
+        function goBackToMenu() {
+            switchMainTab('main-menu');
+        }
+
+        // --- TRUE OR FALSE QUIZ LOGIC ---
+        function startTFQuiz() {
+            currentMode = 'tf';
+            currentDataSet = tfData;
+            questionIndex = 0;
+            score = 0;
+            
+            document.getElementById('home-icon-btn').style.display = 'flex'; 
+            document.getElementById('live-score').style.display = 'block';
+            updateScoreBadge();
+            
+            document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+            document.getElementById('tf-quiz').classList.add('active');
+            
+            loadTFQuestion();
+        }
+
+        function loadTFQuestion() {
+            hasAnswered = false;
+            const qData = currentDataSet[questionIndex];
+            
+            // UI Reset
+            document.getElementById('tf-feedback').style.display = 'none';
+            document.getElementById('tf-action-btn').style.display = 'none';
+            
+            // Progress
+            const percent = (questionIndex / currentDataSet.length) * 100;
+            document.getElementById('tf-progress-fill').style.width = `${percent}%`;
+
+            // Text
+            document.getElementById('tf-question-text').innerHTML = `${questionIndex + 1}. ${qData.q}`;
+
+            // Options (True / False)
+            const container = document.getElementById('tf-options');
+            container.innerHTML = '';
+
+            const optionsText = ["True", "False"];
+
+            optionsText.forEach((optText, i) => {
+                const label = document.createElement('label');
+                label.className = 'option';
+                
+                const radio = document.createElement('input');
+                radio.type = 'radio';
+                radio.name = `tf-radio`;
+                radio.value = i;
+                
+                // Auto check answer on selection
+                radio.onchange = () => {
+                    if(!hasAnswered) {
+                        checkTFAnswer(i, label, qData.a);
+                    }
+                };
+                
+                label.appendChild(radio);
+                const textSpan = document.createElement('span');
+                textSpan.innerHTML = optText;
+                label.appendChild(textSpan);
+                container.appendChild(label);
+            });
+            
+            // Setup Next Button
+            const actionBtn = document.getElementById('tf-action-btn');
+            actionBtn.innerText = 'Next Question ➜';
+            actionBtn.onclick = () => {
+                if (questionIndex < currentDataSet.length - 1) {
+                    questionIndex++;
+                    loadTFQuestion();
+                } else {
+                    showResults();
+                }
+            };
+        }
+
+        function checkTFAnswer(selectedIndex, lbl, correctIndex) {
+            hasAnswered = true;
+            const container = document.getElementById('tf-options');
+            const options = container.querySelectorAll('.option');
+            
+            options.forEach(o => {
+                o.classList.add('disabled');
+                o.classList.remove('selected');
+            });
+            
+            const inputs = container.querySelectorAll('input');
+            inputs.forEach(inp => inp.disabled = true);
+
+            const feedbackDiv = document.getElementById('tf-feedback');
+
+            if(selectedIndex === correctIndex) {
+                feedbackDiv.innerText = 'Correct!';
+                feedbackDiv.className = 'feedback correct';
+                options[selectedIndex].style.borderColor = "var(--correct)";
+                options[selectedIndex].style.background = "var(--correct-bg)";
+                score++;
+                updateScoreBadge();
+            } else {
+                const correctText = correctIndex === 0 ? "True" : "False";
+                feedbackDiv.innerText = `Incorrect. The correct answer is ${correctText}.`;
+                feedbackDiv.className = 'feedback incorrect';
+                options[selectedIndex].style.borderColor = "var(--incorrect)";
+                options[selectedIndex].style.background = "var(--wrong-bg)";
+                options[correctIndex].style.borderColor = "var(--correct)";
+                options[correctIndex].style.background = "var(--correct-bg)";
+            }
+            
+            document.getElementById('tf-action-btn').style.display = 'block';
+        }
+
+        // --- IDENTIFICATION QUIZ LOGIC ---
+        function startIdentQuiz(topicKey) {
+            currentMode = 'ident';
+            currentDataSet = identData[topicKey].items;
+            questionIndex = 0;
+            score = 0;
+            
+            document.getElementById('home-icon-btn').style.display = 'flex';
+            document.getElementById('live-score').style.display = 'block';
+            updateScoreBadge();
+            
+            document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+            document.getElementById('ident-quiz').classList.add('active');
+            
+            loadIdentQuestion();
+        }
+
+        function loadIdentQuestion() {
+            const qData = currentDataSet[questionIndex];
+            hasAnswered = false; 
+            
+            // Progress
+            const percent = (questionIndex / currentDataSet.length) * 100;
+            document.getElementById('ident-progress-fill').style.width = `${percent}%`;
+
+            // Reset UI
+            document.getElementById('ident-question-text').innerHTML = `${questionIndex + 1}. ${qData.q}`;
+            const inputField = document.getElementById('ident-input');
+            inputField.value = '';
+            inputField.disabled = false;
+            
+            document.getElementById('ident-answer').style.display = 'none';
+            document.getElementById('self-grade-container').style.display = 'none';
+            
+            const actionBtn = document.getElementById('ident-action-btn');
+            actionBtn.style.display = 'block';
+            actionBtn.innerText = 'Reveal Answer';
+            
+            // Set focus
+            setTimeout(() => inputField.focus(), 100);
+
+            actionBtn.onclick = () => {
+                hasAnswered = true;
+                inputField.disabled = true;
+                const ansDiv = document.getElementById('ident-answer');
+                ansDiv.innerHTML = `Correct Answer: ${qData.a}`;
+                ansDiv.style.display = 'block';
+                
+                document.getElementById('self-grade-container').style.display = 'block';
+                actionBtn.style.display = 'none'; 
+                
+                // Focus on "Yes" button for quick keyboard flow
+                setTimeout(() => document.getElementById('btn-yes').focus(), 100);
+            };
+        }
+
+        // Bound to the "Yes" / "No" buttons in HTML
+        function handleIdentSelfGrade(isCorrect) {
+            if(isCorrect) {
+                score++;
+                updateScoreBadge();
+            }
+            if (questionIndex < currentDataSet.length - 1) {
+                questionIndex++;
+                loadIdentQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        // --- SHARED UTILS ---
+        function updateScoreBadge() {
+            document.getElementById('live-score').innerText = `Score: ${score} / ${currentDataSet.length}`;
+        }
+
+        function showResults() {
+            document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+            const resultsView = document.getElementById('results-view');
+            resultsView.classList.add('active');
+            
+            document.getElementById('final-score').innerText = score;
+            
+            // Push progress to 100% just for visual completion
+            if(currentMode === 'tf') document.getElementById('tf-progress-fill').style.width = '100%';
+            if(currentMode === 'ident') document.getElementById('ident-progress-fill').style.width = '100%';
+            
+            const total = currentDataSet.length;
+            const percent = (score / total) * 100;
+            
+            let msg = "Keep studying!";
+            if(percent >= 90) msg = "Analytical Master!";
+            else if(percent >= 75) msg = "Great understanding!";
+            else if(percent >= 50) msg = "Good effort!";
+            
+            document.getElementById('result-msg').innerText = `${msg} (${score}/${total})`;
+        }
+
+        // Global Enter key for Laptop navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                if (currentMode === 'tf') {
+                    if (hasAnswered) {
+                        const actionBtn = document.getElementById('tf-action-btn');
+                        if (actionBtn.style.display !== 'none') actionBtn.click();
+                    }
+                } else if (currentMode === 'ident') {
+                    const actionBtn = document.getElementById('ident-action-btn');
+                    // If haven't revealed yet, reveal it
+                    if (!hasAnswered && actionBtn.style.display !== 'none') {
+                        actionBtn.click();
+                    }
+                }
+            }
+        });
+
+    </script>
+</body>
+</html>
